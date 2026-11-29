@@ -134,7 +134,7 @@ print(a)
 [1, 2, 3, 4]
 
 **22.** (Multiple Choice) Given `a = [1, 2]` and `b = [3, 4]`, which produces `[1, 2, 3, 4]` **and** modifies `a` in place?
- B) `a.append(b)` 
+ B) `a + b` 
 
 **23.** (Code Tracing) What prints?
 ```python
