@@ -1,0 +1,17 @@
+[
+  {
+    "Movie":"Alien",
+    "Year":1979,
+    "Rating":8.4
+  },
+  {
+    "Movie":"Batman Begins",
+    "Year":2006,
+    "Rating":8.2
+  },
+  {
+    "Movie":"Hot Rod",
+    "Year":2007,
+    "Rating":6.7
+  }
+]
