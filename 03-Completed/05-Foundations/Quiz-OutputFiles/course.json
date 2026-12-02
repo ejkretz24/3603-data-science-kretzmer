@@ -1,0 +1,9 @@
+{
+  "name": "Data Science",
+  "credits": 3,
+  "Topics": [
+    "plotting",
+    "timing",
+    "jupyter"
+  ]
+}

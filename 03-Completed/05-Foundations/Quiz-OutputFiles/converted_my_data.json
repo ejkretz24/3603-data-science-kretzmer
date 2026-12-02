@@ -1,0 +1,17 @@
+[
+  {
+    "Animal":"Cat",
+    "Number":6,
+    "Vaccinated":"Yes"
+  },
+  {
+    "Animal":"Dog",
+    "Number":12,
+    "Vaccinated":"Yes"
+  },
+  {
+    "Animal":"Lizard",
+    "Number":3,
+    "Vaccinated":"No"
+  }
+]
