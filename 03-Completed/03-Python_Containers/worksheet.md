@@ -7,10 +7,10 @@ Use this worksheet to review and reinforce your understanding of Python's core d
 ## 🧠 Section 1: Lists
 
 1. What method adds an item to the end of a list?  
-   `Answer:` ____________________________
+   `Answer:` ___.append()______
 
 2. How can you remove an item from a list by value? By position?  
-   `Answer:` ____________________________
+   `Answer:` ____.remove() and .remove[]______
 
 3. What's the result of this code?
 
@@ -20,19 +20,19 @@ nums.append(8)
 print(nums)
 ```
 
-   `Answer:` ____________________________
+   `Answer:` ____[2, 4, 6, 8]_______
 
 4. What does `my_list[1:4]` return, given `my_list = [10, 20, 30, 40, 50]`?  
-   `Answer:` ____________________________
+   `Answer:` ____[20, 30, 40]______
 
 4a. Given `a = [1, 2]` and `b = [3, 4]`, what is the result of `a + b`? Of `a.append(b)`? Of `a.extend(b)`?  
-   `Answer:` ____________________________
+   `Answer:` __[1, 2, 3, 4], [1, 2, [3, 4]], [1, 2, 3, 4]_______
 
 4b. Given `grid = [[1, 2], [3, 4]]`, how do you access the value `3`?  
-   `Answer:` ____________________________
+   `Answer:` ___grid[1][0]____
 
 4c. List three different ways to remove an item from a list.  
-   `Answer:` ____________________________
+   `Answer:` ____.remove(), .remove[], .pop()______
 
 ---
 
@@ -53,13 +53,27 @@ print(nums)
 # 3. Print the numbers sorted from largest to smallest.
 ```
 
+
+foods = ["Sphaghetti", "Steak", "Hotdog"]
+
+foods.append("Pasta")
+
+foods.remove("Steak")
+
+print(foods)
+
 ### ✏️ Task: Filtering
 
 ```python
-# Given: temps = [55, 72, 90, 43, 88, 67, 101]
-# Build a new list called "hot" containing only temps over 85.
-# Print "hot".
+   # Given: temps = [55, 72, 90, 43, 88, 67, 101]
+   # Build a new list called "hot" containing only temps over 85.
+   # Print "hot".
 ```
+hot = []
+for temp in temps:
+   if temp > 85
+      hot.append(temp)
+print(hot)
 
 ### ✏️ Task: Combine Lists Three Ways
 
@@ -71,6 +85,18 @@ print(nums)
 #    Notice how many items the list has now, and why.
 # 3. On another fresh copy, use .extend(extras) and print the result.
 ```
+
+
+breakfast = morning + extras
+
+breakfast2 = morning.copy()
+breakfast2.append(extras)
+
+print("Number of items:", len(breakfast2))
+
+breakfast3 = morning.copy()
+breakfast3.extend(extras)
+print(breakfast3)
 
 ### ✏️ Task: 2D List (grid)
 
@@ -85,6 +111,14 @@ print(nums)
 # 3. Loop over the board and print each row on its own line.
 ```
 
+print(board[2][0])
+
+board[1][1] = 0
+
+for r in board:
+    print(r)
+
+
 ### ✏️ Task: Deleting Items
 
 ```python
@@ -95,6 +129,15 @@ print(nums)
 # 4. Print the remaining queue and "served".
 ```
 
+queue.remove('Cy')
+
+served = queue.pop()
+
+del queue[0]
+
+print(queue)
+print(served)
+
 ### ✏️ Task: Iterate by Index
 
 ```python
@@ -104,22 +147,36 @@ print(nums)
 # 3. Rewrite step 1 using enumerate() instead.
 ```
 
+
+for i in range(len(prices)):
+    print(f"{i}: {prices[i]}")
+
+for i in range(len(prices)):
+    prices[i] += 5
+
+print(prices)
+
+for i, price in enumerate(prices):
+    print(f"{i}: {price}")
+
 ### 🤖 Explain It
 
 In your own words: what's the difference between a list and a slice of a list? Is slicing a list the same as modifying it? And when you write `a.append(b)` versus `a.extend(b)`, what ends up in `a` each way?
+
+A slice of a list is select values from a list. Sicing a list is not the same as modifying it. .append a will and up with the single value of b added to the end, or a nested lest from b. extend will add all the values of be onto the end of a.
 
 ---
 
 ## 🔒 Section 2: Tuples
 
 5. What is a key difference between a list and a tuple?  
-   `Answer:` ____________________________
+   `Answer:` ___tuples are immutable, list are not __
 
 6. Can you change the contents of a tuple once it is created? Why or why not?  
-   `Answer:` ____________________________
+   `Answer:` ____no, it is immutable_____
 
 7. What does `first, *rest = (10, 20, 30, 40)` assign to `first` and `rest`?  
-   `Answer:` ____________________________
+   `Answer:` ___first == 10, rest == [20, 30, 40]___
 
 ---
 
@@ -129,6 +186,11 @@ In your own words: what's the difference between a list and a slice of a list? I
 # Create a tuple with your favorite 3 numbers.
 # Unpack it into three variables and print each.
 ```
+fav = (12, 24, 2)
+
+x, y, x = fav
+
+print(x, y, z)
 
 ### ✏️ Task: Unpacking with *rest
 
@@ -138,6 +200,10 @@ In your own words: what's the difference between a list and a slice of a list? I
 # Print both.
 ```
 
+winner, *rest = race_times
+
+print(f'The winner is {winner} and the follow ups are: {race_times}.')
+
 ### ✏️ Task: Tuples as Dictionary Keys
 
 ```python
@@ -146,28 +212,35 @@ In your own words: what's the difference between a list and a slice of a list? I
 # Add at least two entries, then look up and print one of them.
 ```
 
+distances = {('city1', 'city2'): 239,('city3', 'city4'): 80}
+
+print(distances[('city1', 'city2')])
+
+
 ### 🤖 Explain It
 
 In your own words: why does Python allow a tuple to be a dictionary key, but not a list? What property makes that possible?
+
+Because it is immutable, so it will not change, while lists can be changed making them bad keys. Immutability
 
 ---
 
 ## 🔑 Section 3: Dictionaries
 
 8. What does the `.get()` method do differently from accessing a key directly with `[]`?  
-   `Answer:` ____________________________
+   `Answer:` ____.get() will return None if the key is not found, [] will error out_____
 
 9. How do you loop through both keys and values in a dictionary?  
-   `Answer:` ____________________________
+   `Answer:` _____with a for loop: for k, v, in data:____
 
 10. How would you remove a key from a dictionary and also capture the value it held?  
-    `Answer:` ____________________________
+    `Answer:` ____.pop()_____
 
 11. In a list of dictionaries like `people = [{'name': 'Ana'}, {'name': 'Ben'}]`, how do you get Ben's name?  
-    `Answer:` ____________________________
+    `Answer:` _____people[1]['name']____
 
 12. If the same dictionary object is stored in both a list and another dictionary, and you change it through one, does the other see the change? Why?  
-    `Answer:` ____________________________
+    `Answer:` _____Yes, because they are both pointing at the same value_______
 
 ---
 
@@ -178,6 +251,11 @@ In your own words: why does Python allow a tuple to be a dictionary key, but not
 # Print each key and value in the format "key: value".
 ```
 
+me = {'name': 'Eric', 'age': 29:'hobby': 'Hockey'}
+
+for key, value in me.items():
+    print(f"{key}: {value}")
+
 ### ✏️ Task: Build from Two Lists
 
 ```python
@@ -186,6 +264,12 @@ In your own words: why does Python allow a tuple to be a dictionary key, but not
 # Build a dictionary mapping each product to its price.
 # Print the total cost of all products (hint: sum the .values()).
 ```
+
+product_prices = dict(zip(products, prices))
+
+total = sum(product_prices.values())
+
+print(f'Total cost: ${total:.2f}')
 
 ### ✏️ Task: Nested Dictionaries
 
@@ -198,6 +282,9 @@ In your own words: why does Python allow a tuple to be a dictionary key, but not
 # Loop through inventory and print a line for each fruit like:
 # "apples: 50 units at $0.50"
 ```
+
+for fruit, details in inventory.items():
+    print(f"{fruit}: {details['count']} units at ${details['price']}")
 
 ### ✏️ Task: List of Dictionaries (table rows)
 
@@ -212,6 +299,15 @@ In your own words: why does Python allow a tuple to be a dictionary key, but not
 # 3. Build and print a list of just the names of everyone majoring in 'CS'.
 ```
 
+for student in roster:
+    print(f"{student['name']} - {student['major']}")
+
+roster.append({'name': 'Eric', 'major': 'CS'})
+
+cs_students = [student['name'] for student in roster if student['major'] == 'CS']
+
+print(cs_students)
+
 ### ✏️ Task: Update a Record by Row Number
 
 ```python
@@ -221,10 +317,18 @@ In your own words: why does Python allow a tuple to be a dictionary key, but not
 # 2. Change the major of the student in row 2 to 'CS'.
 # 3. Print roster[2] and explain why it changed too.
 ```
+by_row = {i: row for i, row in enumerate(roster)}
+
+by_row[2]['major'] = 'CS'
+
+print(roster[2]) #it changed because the keys are pointing at the same value
 
 ### 🤖 Explain It
 
 In your own words: what's the difference between `student['gpa']` and `student.get('gpa')` when `'gpa'` isn't in the dictionary? Which would you use, and when? Also: why does changing `by_row[2]` also change `roster[2]`?
+
+student['gpa'] will fail due to there being no key, student.get('gpa') will return None.
+You would use [] and you know the key-value exists and you want to change it. It would use .get() if you do not know and are trying to retrieve data. Because they are pointing at the same value.
 
 ---
 

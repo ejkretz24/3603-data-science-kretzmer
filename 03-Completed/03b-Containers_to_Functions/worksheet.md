@@ -20,16 +20,20 @@ for t in temps:
 
 | pass | `t` | `total` | `count` |
 |------|-----|---------|---------|
-| start | — | 0 | 0 |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
+| start | —  | 0       | 0       |
+| 1     | 31 | 31      |  1      |
+| 2     |45  | 76      |   1     |
+| 3     |28  |  104    |    2    |
+| 4     | 52 | 156     |     2   |
 
 Which **two** patterns are mixed together in this loop?  
-`Answer:` ____________________________
+`Answer:` ___count and accumulate_____
 
 > 🤖 **Explain It:** Explain the difference between Accumulate, Count, and Filter as if you were talking to someone who has never programmed.
+
+Accumulate is totaling a group together
+Count is simply counting individual numbers
+Filter is creating a new list with select numbers
 
 ---
 
@@ -37,14 +41,15 @@ Which **two** patterns are mixed together in this loop?
 
 | Scenario | Container | Why? |
 |----------|-----------|------|
-| Daily step counts for a month | | |
-| A playing card (rank, suit) | | |
-| Username → password hash | | |
-| Every distinct IP address in a log file | | |
-| Your class schedule, in order | | |
+| Daily step counts for a month | list | one number for every day, no necessary order |
+| A playing card (rank, suit) | tuple | pairs that aren't going to / need to change |
+| Username → password hash | dictionary | key value pair, that password could change |
+| Every distinct IP address in a log file | set | remove duplicates|
+| Your class schedule, in order | dictionary | key value pair for class to time|
 
 > 🤖 **Explain It:** Pick the scenario you were *least* sure about and argue for a different container than the one you chose.
 
+Class schedule could be a list as well, just class times in order.
 ---
 
 ## 🧠 Section 3: Take It Apart
@@ -61,13 +66,13 @@ course = {
 
 Write the value after **each** step:
 
-1. `course["students"]` → ____________________________
-2. `course["students"][1]` → ____________________________
-3. `course["students"][1]["scores"]` → ____________________________
-4. `course["students"][1]["scores"][0]` → ____________________________
+1. `course["students"]` → _______{"name": "Ana", "scores": [88, 92]},{"name": "Ben", "scores": [75, 81]}]_____
+2. `course["students"][1]` → _____{"name": "Ben", "scores": [75, 81]}_____
+3. `course["students"][1]["scores"]` → _______[75, 81]_________
+4. `course["students"][1]["scores"][0]` → ________75_________
 
 Write the expression that gets Ana's second score:  
-`Answer:` ____________________________
+`Answer:` ______students[0]['scores'][1]_____
 
 ---
 
@@ -82,7 +87,7 @@ def f(x):
 print(f(f(f(0))))
 ```
 
-   `Answer:` ____________________________
+   `Answer:` _____3________
 
 2. What prints? Explain why.
 
@@ -94,18 +99,20 @@ x = shout("hi")
 print(x)
 ```
 
-   `Answer:` ____________________________
+   `Answer:` ____'HI', 'hi', because the definition prints() but does not return anything_______
 
 3. Circle the **parameters** and underline the **arguments**:
 
 ```python
-def greet(name, greeting):
+def greet(name, greeting): #parameters
     return greeting + ", " + name
 
-greet("Ada", "Hello")
+greet("Ada", "Hello") #arguments
 ```
 
 > 🤖 **Explain It:** In your own words, explain `print()` vs. `return`. Then explain why getting it wrong breaks a pipeline.
+
+print() displays information, 'return' sends data back from a function so it can be captured. Getting it wrong may result in losing data inside functions that was supposed to be returned, breaking the next function.
 
 ---
 
@@ -114,16 +121,16 @@ greet("Ada", "Hello")
 Write a contract for a function `longest_word(words)`:
 
 ```text
-IN:
-OUT:
-DOES:
+IN: string
+OUT: string
+DOES: Returns the longest word in a string of words.
 ```
 
 Write one test of each kind:
 
-- Normal: ____________________________
-- Boundary: ____________________________
-- Weird: ____________________________
+- Normal: ____longest_word(["dog", "cat", "snake"])_____
+- Boundary: _____longest_word(["dog"])______
+- Weird: _____longest_word(["dog", "cat", "snake"])______
 
 ---
 
@@ -135,4 +142,10 @@ Write one test of each kind:
 2. For each one, write what goes **in** and what comes **out** (shape, not just "data").
 3. Draw the pipeline with arrows, labeling each arrow with the data's shape.
 
+1. filter_prices(prices), add_tax(prices), calculate_total(prices)
+2. In: list Out: list,   In: list Out: list, In: list Out: float
+3. list -- filter_prices(data) -- add_tax(data) -- calculate_total(prices)
+
 > 🤖 **Explain It:** Why is a pipeline of small functions easier to fix than one big block of code?
+
+Because you only have to fix a bug in one spot rather than in multiple spots.
